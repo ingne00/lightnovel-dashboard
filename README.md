@@ -1,4 +1,4 @@
-# 웹소설 독자 반응 대시보드
+# 라이트노벨 대시보드
 
 작품별 탭으로 플랫폼마다 독자 반응(조회·계속 읽는 독자·평가·댓글)을 숫자와 추세로 보고, 작가가 집필 방향을 정하는 데 쓰는 관리판.
 
@@ -12,7 +12,7 @@
 3. `collect/build.py`가 숫자를 뽑아 `data/metrics.csv`, `data/episodes.csv`에 쌓고 `data/data.js` 생성
 4. 커밋(원격이 있으면 푸시). 로그: `collect/collect_log.txt`
 
-수동 실행: `powershell -ExecutionPolicy Bypass -File F:\novel-dashboard\collect\collect.ps1`
+수동 실행: `powershell -ExecutionPolicy Bypass -File F:\lightnovel-dashboard\collect\collect.ps1`
 
 ## 작가가 갱신하는 파일
 
