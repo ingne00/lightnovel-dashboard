@@ -26,7 +26,7 @@ def parse(key, text):
             m["views"], m["favorites"], m["recs"] = map(num, h.groups())
         m["comments"] = grab(r"댓글([\d,]+)", text)
         m["episodes"] = grab(r"연재글([\d,]+)", text)
-        for g in re.finditer(r"\n(\d+)\n무료\n[^\n]+\n수정\n[^\n]+\n([\d,]+)\n", text):
+        for g in re.finditer(r"\n(\d+)\n무료\n[^\n]+\n(?:\+\d+\n)?수정\n[^\n]+\n([\d,]+)\n", text):  # "+N" = comment badge
             eps.append((int(g.group(1)), num(g.group(2))))
     elif plat == "joara":
         h = re.search(r"니그스\n([\d,]+)\n([\d,]+)\n([\d,]+)\n([\d,]+)", text)

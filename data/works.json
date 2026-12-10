@@ -1,25 +1,134 @@
 [
-  {"id": "w5", "name": "작품5", "title": "사이비 교주였는데, 이세계에서는 진짜 신입니다",
-   "platforms": [
-     {"id": "novelpia", "label": "노벨피아", "lang": "ko", "url": "https://novelpia.com/novel/455175"},
-     {"id": "munpia", "label": "문피아", "lang": "ko", "url": "https://novel.munpia.com/623256"},
-     {"id": "joara", "label": "조아라", "lang": "ko", "url": "https://www.joara.com/book/1899886"},
-     {"id": "naver", "label": "네이버웹소설", "lang": "ko", "url": "https://novel.naver.com/challenge/list?novelId=1253251"},
-     {"id": "rr", "label": "Royal Road", "lang": "en", "url": "https://www.royalroad.com/fiction/205400"},
-     {"id": "wattpad", "label": "Wattpad", "lang": "en", "url": "https://www.wattpad.com/story/419714892"},
-     {"id": "narou", "label": "小説家になろう", "lang": "ja", "url": "https://ncode.syosetu.com/n1704na/"},
-     {"id": "kakuyomu", "label": "カクヨム", "lang": "ja", "url": "https://kakuyomu.jp/works/11054822667043214794"},
-     {"id": "alpha", "label": "アルファポリス", "lang": "ja", "url": "https://www.alphapolis.co.jp/novel/526102486"},
-     {"id": "estar", "label": "エブリスタ", "lang": "ja", "url": "https://estar.jp/novels/26633229"}
-   ]},
-  {"id": "w1", "name": "작품1", "title": "랭킹 1위가 꼴찌 도시의 시장이 되었다",
-   "platforms": [{"id": "novelpia", "label": "노벨피아", "lang": "ko", "url": "https://novelpia.com/novel/453294"}]},
-  {"id": "w2", "name": "작품2", "title": "검술도 마법도 없지만 정치력은 99입니다",
-   "platforms": [{"id": "novelpia", "label": "노벨피아", "lang": "ko", "url": "https://novelpia.com/novel/453758"}]},
-  {"id": "w3", "name": "작품3", "title": "F급 용사, 이세계에서 헤드헌팅을 시작했습니다",
-   "platforms": [{"id": "novelpia", "label": "노벨피아", "lang": "ko", "url": "https://novelpia.com/novel/453955"}]},
-  {"id": "w4", "name": "작품4", "title": "푸드트럭과 함께 떠나는 이세계 여행",
-   "platforms": [{"id": "novelpia", "label": "노벨피아", "lang": "ko", "url": "https://novelpia.com/novel/455174"}]},
-  {"id": "w6", "name": "작품6", "title": "비전투직 청소부가 너무 강합니다",
-   "platforms": [{"id": "novelpia", "label": "노벨피아", "lang": "ko", "url": "https://novelpia.com/novel/459904"}]}
+ {
+  "id": "w5",
+  "name": "작품5",
+  "title": "사이비 교주였는데, 이세계에서는 진짜 신입니다",
+  "platforms": [
+   {
+    "id": "novelpia",
+    "label": "노벨피아",
+    "lang": "ko",
+    "url": "https://novelpia.com/novel/455175"
+   },
+   {
+    "id": "munpia",
+    "label": "문피아",
+    "lang": "ko",
+    "url": "https://novel.munpia.com/623256"
+   },
+   {
+    "id": "joara",
+    "label": "조아라",
+    "lang": "ko",
+    "url": "https://www.joara.com/book/1899886"
+   },
+   {
+    "id": "naver",
+    "label": "네이버웹소설",
+    "lang": "ko",
+    "url": "https://novel.naver.com/challenge/list?novelId=1253251"
+   },
+   {
+    "id": "rr",
+    "label": "Royal Road",
+    "lang": "en",
+    "url": "https://www.royalroad.com/fiction/205400"
+   },
+   {
+    "id": "wattpad",
+    "label": "Wattpad",
+    "lang": "en",
+    "url": "https://www.wattpad.com/story/419714892"
+   },
+   {
+    "id": "narou",
+    "label": "小説家になろう",
+    "lang": "ja",
+    "url": "https://ncode.syosetu.com/n1704na/"
+   },
+   {
+    "id": "kakuyomu",
+    "label": "カクヨム",
+    "lang": "ja",
+    "url": "https://kakuyomu.jp/works/11054822667043214794"
+   },
+   {
+    "id": "alpha",
+    "label": "アルファポリス",
+    "lang": "ja",
+    "url": "https://www.alphapolis.co.jp/novel/526102486"
+   },
+   {
+    "id": "estar",
+    "label": "エブリスタ",
+    "lang": "ja",
+    "url": "https://estar.jp/novels/26633229"
+   }
+  ]
+ },
+ {
+  "id": "w1",
+  "name": "작품1",
+  "title": "랭킹 1위가 꼴찌 도시의 시장이 되었다",
+  "platforms": [
+   {
+    "id": "novelpia",
+    "label": "노벨피아",
+    "lang": "ko",
+    "url": "https://novelpia.com/novel/453294"
+   }
+  ]
+ },
+ {
+  "id": "w2",
+  "name": "작품2",
+  "title": "검술도 마법도 없지만 정치력은 99입니다",
+  "platforms": [
+   {
+    "id": "novelpia",
+    "label": "노벨피아",
+    "lang": "ko",
+    "url": "https://novelpia.com/novel/453758"
+   }
+  ]
+ },
+ {
+  "id": "w3",
+  "name": "작품3",
+  "title": "F급 용사, 이세계에서 헤드헌팅을 시작했습니다",
+  "platforms": [
+   {
+    "id": "novelpia",
+    "label": "노벨피아",
+    "lang": "ko",
+    "url": "https://novelpia.com/novel/453955"
+   }
+  ]
+ },
+ {
+  "id": "w4",
+  "name": "작품4",
+  "title": "푸드트럭과 함께 떠나는 이세계 여행",
+  "platforms": [
+   {
+    "id": "novelpia",
+    "label": "노벨피아",
+    "lang": "ko",
+    "url": "https://novelpia.com/novel/455174"
+   }
+  ]
+ },
+ {
+  "id": "w6",
+  "name": "작품6",
+  "title": "비전투직 청소부가 너무 강합니다",
+  "platforms": [
+   {
+    "id": "novelpia",
+    "label": "노벨피아",
+    "lang": "ko",
+    "url": "https://novelpia.com/novel/459904"
+   }
+  ]
+ }
 ]
