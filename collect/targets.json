@@ -6,12 +6,15 @@
       {"key": "w5.naver", "url": "https://novel.naver.com/challenge/list?novelId=1253251", "from": "첫회보기", "max": 6000}
     ],
     [
-      {"key": "w1.novelpia", "url": "https://novelpia.com/novel/453294", "max": 8000},
-      {"key": "w2.novelpia", "url": "https://novelpia.com/novel/453758", "max": 8000},
-      {"key": "w3.novelpia", "url": "https://novelpia.com/novel/453955", "max": 8000},
-      {"key": "w4.novelpia", "url": "https://novelpia.com/novel/455174", "max": 8000},
-      {"key": "w5.novelpia", "url": "https://novelpia.com/novel/455175", "max": 8000},
-      {"key": "w6.novelpia", "url": "https://novelpia.com/novel/459904", "max": 8000}
+      {"key": "w1.novelpia", "url": "https://novelpia.com/novel/453294", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"},
+      {"key": "w2.novelpia", "url": "https://novelpia.com/novel/453758", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"},
+      {"key": "w3.novelpia", "url": "https://novelpia.com/novel/453955", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"}
+    ],
+    [
+
+      {"key": "w4.novelpia", "url": "https://novelpia.com/novel/455174", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"},
+      {"key": "w5.novelpia", "url": "https://novelpia.com/novel/455175", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"},
+      {"key": "w6.novelpia", "url": "https://novelpia.com/novel/459904", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"}
     ],
     [
       {"key": "w5.rr", "url": "https://www.royalroad.com/fiction/205400", "from": "TOTAL VIEWS", "max": 600},
@@ -21,7 +24,7 @@
     [
       {"key": "w5.narou", "url": "https://ncode.syosetu.com/novelview/infotop/ncode/n1704na/", "from": "感想", "max": 3000},
       {"key": "w5.kasasagi", "url": "https://kasasagi.hinaproject.com/access/top/ncode/n1704na/", "max": 3000},
-      {"key": "w5.narou_imp", "url": "https://novelcom.syosetu.com/impression/list/ncode/3381366/", "from": "全て表示", "max": 8000}
+      {"key": "w5.narou_imp", "url": "https://novelcom.syosetu.com/impression/list/ncode/3381366/", "from": "全て表示", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+"}
     ],
     [
       {"key": "w5.alpha", "url": "https://www.alphapolis.co.jp/mypage/content/detail/526102486", "from": "24h", "max": 400},
