@@ -133,7 +133,12 @@ def build_js():
     metrics = [[r["date"], r["work"], r["platform"], r["metric"], int(r["value"])] for r in read_csv(MET)]
     eps = read_csv(EPS)
     last = max((r["date"] for r in eps), default=None)
-    episodes = [[r["work"], r["platform"], int(r["ep"]), int(r["views"])] for r in eps if r["date"] == last]
+    # per work/platform, use its latest date (a page that failed today keeps yesterday's funnel)
+    latest = {}
+    for r in eps:
+        k = (r["work"], r["platform"])
+        latest[k] = max(latest.get(k, ""), r["date"])
+    episodes = [[r["work"], r["platform"], int(r["ep"]), int(r["views"])] for r in eps if r["date"] == latest[(r["work"], r["platform"])]]
     out = {
         "generated": max((m[0] for m in metrics), default=""),
         "works": load_json("works.json", []),
