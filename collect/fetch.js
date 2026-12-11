@@ -4,7 +4,7 @@ for (const g of DATA.targets) {
   let out = null;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const t = await openTab(g.url); await sleep((g.wait || 7000) * attempt);
+      const t = await openTab(g.url); await sleep(g.wait || 7000);
       let txt = await t.locator('body').innerText();
       if (g.from) { const i = txt.search(new RegExp(g.from)); if (i > 0) txt = txt.slice(i); }
       out = {key: g.key, url: t.url(), text: txt.slice(0, g.max || 4000)};
