@@ -3,38 +3,177 @@
     "updated": "2026-12-10",
     "summary": "일본어판이 가장 살아 있다(나로우 누적 1,221 PV·북마크 3, 알파폴리스 누계 7,290pt). 한국어판은 1화 다음에서 대부분 빠지고(문피아 1화 40 → 2화 8), 영어판은 조회는 늘지만 평가가 0이다.",
     "direction": [
-      {"title": "한국어 1화 끝 장면 다시 쓰기", "why": "1화를 다 읽은 사람이 2화를 누를 이유(풀리지 않은 질문)가 약하다.", "status": "제안", "priority": 1,
-       "kpi": {"type": "ret", "platform": "munpia", "to": 2, "target": 40, "label": "문피아 1→2화 잔존"}},
-      {"title": "일본 쪽 후기에 북마크·★ 요청 한 줄", "why": "나로우 PV는 하루 60~120인데 평가 포인트 0. 읽는 독자에게 행동을 요청하지 않았다.", "status": "제안", "priority": 2,
-       "kpi": {"type": "metric", "platform": "narou", "metric": "bookmarks", "target": 10, "label": "나로우 북마크"}},
-      {"title": "Royal Road 회차 끝 평점 요청", "why": "조회 599·팔로워 4인데 별점 0. Rising Stars에 오르려면 짧은 기간에 팔로우·별점이 몰려야 한다.", "status": "제안", "priority": 3,
-       "kpi": {"type": "metric", "platform": "rr", "metric": "ratings", "target": 5, "label": "RR 별점 수"}},
-      {"title": "2부(61화~) 집필 전에 반응 데이터 2주 쌓기", "why": "댓글이 문피아 2개뿐이라 내용 방향을 바꿀 근거가 약하다. 어느 인물·장면에 반응하는지 2주 본다.", "status": "진행", "priority": 4,
-       "kpi": {"type": "days", "since": "2026-12-10", "target": 14, "label": "데이터 수집 일수"}}
+      {
+        "title": "한국어 1화 끝 장면 다시 쓰기",
+        "why": "1화를 다 읽은 사람이 2화를 누를 이유(풀리지 않은 질문)가 약하다. → 12/11 시안: 끝에 \"신도가 0명이 되면 신좌는 먼지\" 판돈을 건다(작가 확인 뒤 4곳 교체).",
+        "status": "진행",
+        "priority": 1,
+        "kpi": {
+          "type": "ret",
+          "platform": "munpia",
+          "to": 2,
+          "target": 40,
+          "label": "문피아 1→2화 잔존"
+        }
+      },
+      {
+        "title": "일본 쪽 후기에 북마크·★ 요청 한 줄",
+        "why": "나로우 PV는 하루 60~120인데 평가 포인트 0. 읽는 독자에게 행동을 요청하지 않았다. → 12/11 적용: 42화부터 4곳 후기 한 줄(카쿠요무 フォロー·★ / 나로우 ブックマーク·☆評価 / 알파 お気に入り / 에브리 本棚·スター).",
+        "status": "진행",
+        "priority": 2,
+        "kpi": {
+          "type": "metric",
+          "platform": "narou",
+          "metric": "bookmarks",
+          "target": 10,
+          "label": "나로우 북마크"
+        }
+      },
+      {
+        "title": "Royal Road 회차 끝 평점 요청",
+        "why": "조회 599·팔로워 4인데 별점 0. Rising Stars에 오르려면 짧은 기간에 팔로우·별점이 몰려야 한다. → 12/11 적용: 매화가 아니라 31·40·50·60화 끝에만 짧은 작가의 말(피로감 방지).",
+        "status": "진행",
+        "priority": 3,
+        "kpi": {
+          "type": "metric",
+          "platform": "rr",
+          "metric": "ratings",
+          "target": 5,
+          "label": "RR 별점 수"
+        }
+      },
+      {
+        "title": "2부(61화~) 집필 전에 반응 데이터 2주 쌓기",
+        "why": "댓글이 문피아 2개뿐이라 내용 방향을 바꿀 근거가 약하다. 어느 인물·장면에 반응하는지 2주 본다.",
+        "status": "진행",
+        "priority": 4,
+        "kpi": {
+          "type": "days",
+          "since": "2026-12-10",
+          "target": 14,
+          "label": "데이터 수집 일수"
+        }
+      }
     ],
-    "todo": ["문피아 댓글 2개(10화·14화) 원문 읽고 독자 반응 기록에 옮기기"]
+    "todo": [
+      "문피아 댓글 2개(10화·14화) 원문 읽고 독자 반응 기록에 옮기기"
+    ]
   },
   "w1": {
     "updated": "2026-12-10",
     "summary": "노벨피아 6작품 중 반응이 가장 좋다(조회 288·추천 11·선호 17). 초반 잔존은 좋지만 10→11화, 15→16화에서 독자가 절반씩 빠진다.",
     "direction": [
-      {"title": "10화 끝·11화 시작 점검", "why": "10화 13 → 11화 7로 절반이 빠진다. 첫 번째 큰 사건이 끝난 뒤 다음 목표가 바로 보이지 않을 가능성.", "status": "제안", "priority": 1,
-       "kpi": {"type": "retstep", "platform": "novelpia", "from": 10, "to": 11, "target": 80, "label": "10→11화 잔존"}},
-      {"title": "15→16화 이탈 지점 점검", "why": "15화 7 → 16화 4. 같은 패턴(장 마무리 후 공백)인지 확인.", "status": "관찰", "priority": 2,
-       "kpi": {"type": "retstep", "platform": "novelpia", "from": 15, "to": 16, "target": 80, "label": "15→16화 잔존"}}
+      {
+        "title": "10화 끝·11화 시작 점검",
+        "why": "10화 13 → 11화 7로 절반이 빠진다. 첫 번째 큰 사건이 끝난 뒤 다음 목표가 바로 보이지 않을 가능성.",
+        "status": "제안",
+        "priority": 1,
+        "kpi": {
+          "type": "retstep",
+          "platform": "novelpia",
+          "from": 10,
+          "to": 11,
+          "target": 80,
+          "label": "10→11화 잔존"
+        }
+      },
+      {
+        "title": "15→16화 이탈 지점 점검",
+        "why": "15화 7 → 16화 4. 같은 패턴(장 마무리 후 공백)인지 확인.",
+        "status": "관찰",
+        "priority": 2,
+        "kpi": {
+          "type": "retstep",
+          "platform": "novelpia",
+          "from": 15,
+          "to": 16,
+          "target": 80,
+          "label": "15→16화 잔존"
+        }
+      }
     ],
     "todo": []
   },
-  "w2": {"updated": "2026-12-10", "summary": "1화 조회 3 — 내용 이전에 독자가 들어오지 않는다. 제목·표지·소개문이 먼저다.",
-    "direction": [{"title": "제목·소개문 첫 줄·표지 다시 보기", "why": "1화 조회 3, 전체 53. 목록에서 눌러 볼 이유가 약하다(노출 문제).", "status": "제안", "priority": 1,
-      "kpi": {"type": "metric", "platform": "novelpia", "metric": "views", "target": 150, "label": "노벨피아 조회"}}], "todo": []},
-  "w3": {"updated": "2026-12-10", "summary": "1화 조회 6, 6→7화에서 3 → 1. 설계 v3로 재집필 예정(11/25 결정)이라 재집필 때 반영.",
-    "direction": [{"title": "재집필(v3) 1~10화에 이탈 지점 반영", "why": "6→7화에서 남은 독자 대부분이 빠진다. v3 재집필 때 6화 끝 갈고리를 강하게.", "status": "대기", "priority": 1,
-      "kpi": {"type": "retstep", "platform": "novelpia", "from": 6, "to": 7, "target": 80, "label": "6→7화 잔존"}}], "todo": []},
-  "w4": {"updated": "2026-12-10", "summary": "1화 11 → 4화 8까지는 버티다 5화에서 3으로 떨어진다.",
-    "direction": [{"title": "4화 끝·5화 시작 점검", "why": "4화 8 → 5화 3. 초반 4화가 끝난 뒤 이야기 동력이 꺾인다.", "status": "제안", "priority": 1,
-      "kpi": {"type": "retstep", "platform": "novelpia", "from": 4, "to": 5, "target": 80, "label": "4→5화 잔존"}}], "todo": []},
-  "w6": {"updated": "2026-12-10", "summary": "1화 조회 3, 선호 0 — 노출 문제. 제목·표지·소개문이 먼저다.",
-    "direction": [{"title": "제목·소개문 첫 줄·표지 다시 보기", "why": "1화 조회 3. 목록에서 눌러 볼 이유가 약하다.", "status": "제안", "priority": 1,
-      "kpi": {"type": "metric", "platform": "novelpia", "metric": "views", "target": 150, "label": "노벨피아 조회"}}], "todo": []}
+  "w2": {
+    "updated": "2026-12-10",
+    "summary": "1화 조회 3 — 내용 이전에 독자가 들어오지 않는다. 제목·표지·소개문이 먼저다.",
+    "direction": [
+      {
+        "title": "제목·소개문 첫 줄·표지 다시 보기",
+        "why": "1화 조회 3, 전체 53. 목록에서 눌러 볼 이유가 약하다(노출 문제).",
+        "status": "제안",
+        "priority": 1,
+        "kpi": {
+          "type": "metric",
+          "platform": "novelpia",
+          "metric": "views",
+          "target": 150,
+          "label": "노벨피아 조회"
+        }
+      }
+    ],
+    "todo": []
+  },
+  "w3": {
+    "updated": "2026-12-10",
+    "summary": "1화 조회 6, 6→7화에서 3 → 1. 설계 v3로 재집필 예정(11/25 결정)이라 재집필 때 반영.",
+    "direction": [
+      {
+        "title": "재집필(v3) 1~10화에 이탈 지점 반영",
+        "why": "6→7화에서 남은 독자 대부분이 빠진다. v3 재집필 때 6화 끝 갈고리를 강하게.",
+        "status": "대기",
+        "priority": 1,
+        "kpi": {
+          "type": "retstep",
+          "platform": "novelpia",
+          "from": 6,
+          "to": 7,
+          "target": 80,
+          "label": "6→7화 잔존"
+        }
+      }
+    ],
+    "todo": []
+  },
+  "w4": {
+    "updated": "2026-12-10",
+    "summary": "1화 11 → 4화 8까지는 버티다 5화에서 3으로 떨어진다.",
+    "direction": [
+      {
+        "title": "4화 끝·5화 시작 점검",
+        "why": "4화 8 → 5화 3. 초반 4화가 끝난 뒤 이야기 동력이 꺾인다.",
+        "status": "제안",
+        "priority": 1,
+        "kpi": {
+          "type": "retstep",
+          "platform": "novelpia",
+          "from": 4,
+          "to": 5,
+          "target": 80,
+          "label": "4→5화 잔존"
+        }
+      }
+    ],
+    "todo": []
+  },
+  "w6": {
+    "updated": "2026-12-10",
+    "summary": "1화 조회 3, 선호 0 — 노출 문제. 제목·표지·소개문이 먼저다.",
+    "direction": [
+      {
+        "title": "제목·소개문 첫 줄·표지 다시 보기",
+        "why": "1화 조회 3. 목록에서 눌러 볼 이유가 약하다.",
+        "status": "제안",
+        "priority": 1,
+        "kpi": {
+          "type": "metric",
+          "platform": "novelpia",
+          "metric": "views",
+          "target": 150,
+          "label": "노벨피아 조회"
+        }
+      }
+    ],
+    "todo": []
+  }
 }
