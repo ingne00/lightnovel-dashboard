@@ -308,6 +308,13 @@ function detailTable(w, work) {
     <p class="hint" style="margin-top:8px">(추정) = 플랫폼 화면에 이름표 없이 숫자만 보이는 항목. 나로우 누적 PV는 KASASAGI 기준. 작품5의 12/04~12/09 수치는 손으로 넣은 값.</p></details>`;
 }
 
+function decisions(note) {
+  const list = note.decisions || [];
+  if (!list.length) return '<p class="empty">아직 결정 기록이 없습니다.</p>';
+  return `<div style="overflow-x:auto"><table><thead><tr><th>날짜</th><th>항목</th><th>결정</th><th>근거</th></tr></thead><tbody>` +
+    list.map(x => `<tr><td>${md(x.date)}</td><td>${esc(x.item)}</td><td><b>${esc(x.decision)}</b></td><td>${esc(x.why)}</td></tr>`).join('') + `</tbody></table></div>`;
+}
+
 function render(w) {
   const work = D.works.find(x => x.id === w); const note = D.notes[w] || {};
   document.getElementById('main').innerHTML = `
@@ -319,6 +326,7 @@ function render(w) {
     </div>
     <section class="card"><h2>독자가 어디서 떠나나</h2><p class="hint">1화를 읽은 사람을 100%로 놓고, 각 회차까지 몇 %가 남았는지입니다(${D.episodes.date ? md(D.episodes.date) : ''} 기준). 막대에 마우스를 올리면 실제 조회 수가 보입니다.</p>${retention(w, work)}</section>
     <section class="card"><h2>플랫폼별 반응</h2><p class="hint">플랫폼마다 대표 숫자 하나와 추세선, 아래 작은 글씨는 보조 지표입니다.</p>${platformCards(w, work)}</section>
+    ${(note.decisions || []).length ? `<section class="card"><h2>결정 기록</h2><p class="hint">개선 제안마다 대표(작가)가 정한 것: 한다 / 안 한다 / 나중에.</p>${decisions(note)}</section>` : ''}
     <section class="card"><h2>독자 반응 기록</h2><p class="hint">댓글·신호 → 작가 해석 → 반영 계획.</p>${feedback(w, work)}</section>
     <section class="card">${detailTable(w, work)}</section>`;
   bindHover();
