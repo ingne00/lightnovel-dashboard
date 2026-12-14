@@ -2,6 +2,7 @@
   "groups": [
     [
       {"key": "w5.munpia", "url": "https://library.munpia.com/S0sxEroRpy5pbD4oyk1M/novel/detail?novelId=623256", "from": "사이비 교주였는데", "max": 6000},
+      {"key": "w5.munpia_old", "url": "https://library.munpia.com/S0sxEroRpy5pbD4oyk1M/novel/detail?novelId=623256", "from": "사이비 교주였는데", "max": 6000, "until": "\\n1\\n무료\\n", "click": "최신화 부터"},
       {"key": "w5.joara", "url": "https://www.joara.com/book/1899886", "from": "전체 무료", "max": 600},
       {"key": "w5.naver", "url": "https://novel.naver.com/challenge/list?novelId=1253251", "from": "첫회보기", "max": 6000}
     ],

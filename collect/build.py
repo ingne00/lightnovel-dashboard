@@ -107,17 +107,23 @@ def ingest(date):
         if d.get("error"):
             problems.append(f"{d['key']}: {d['error'][:80]}")
             continue
-        m, eps = parse(d["key"], d.get("text", ""))
+        m, eps = parse(d["key"].replace("munpia_old", "munpia"), d.get("text", ""))
         w, plat = d["key"].split(".")
+        if plat == "munpia_old":    # same list sorted oldest-first: the author page shows only 30 rows, so this keeps ep 1~30
+            plat, m = "munpia", {}
+            if not eps:
+                problems.append(f"{d['key']}: no episodes parsed")
         if plat == "kasasagi":
             plat = "narou"          # kasasagi is narou's own access log
         if plat == "narou_imp":
             continue
-        if not m:
+        if not m and d["key"] != "w5.munpia_old":
             problems.append(f"{d['key']}: no metrics parsed")
         for k, v in m.items():
             mrows.append({"date": date, "work": w, "platform": plat, "metric": k, "value": v, "source": "auto"})
         for ep, v in eps:
+            if any(r["work"] == w and r["platform"] == plat and r["ep"] == ep for r in erows):
+                continue
             erows.append({"date": date, "work": w, "platform": plat, "ep": ep, "views": v})
     old = [r for r in read_csv(MET) if not (r["date"] == date and r["source"] == "auto")]
     write_csv(MET, old + mrows, ["date", "work", "platform", "metric", "value", "source"])
