@@ -76,6 +76,60 @@
     "label": "노벨피아",
     "lang": "ko",
     "url": "https://novelpia.com/novel/453294"
+   },
+   {
+    "id": "munpia",
+    "label": "문피아",
+    "lang": "ko",
+    "url": "https://novel.munpia.com/632684"
+   },
+   {
+    "id": "joara",
+    "label": "조아라",
+    "lang": "ko",
+    "url": "https://www.joara.com/book/1891854"
+   },
+   {
+    "id": "naver",
+    "label": "네이버웹소설",
+    "lang": "ko",
+    "url": "https://novel.naver.com/challenge/list?novelId=1246724"
+   },
+   {
+    "id": "rr",
+    "label": "Royal Road",
+    "lang": "en",
+    "url": "https://www.royalroad.com/fiction/210918"
+   },
+   {
+    "id": "wattpad",
+    "label": "Wattpad",
+    "lang": "en",
+    "url": "https://www.wattpad.com/story/416579335"
+   },
+   {
+    "id": "narou",
+    "label": "小説家になろう",
+    "lang": "ja",
+    "url": "https://ncode.syosetu.com/n6673mt/"
+   },
+   {
+    "id": "kakuyomu",
+    "label": "カクヨム",
+    "lang": "ja",
+    "url": "https://kakuyomu.jp/works/11054822662665754972"
+   },
+   {
+    "id": "alpha",
+    "label": "アルファポリス",
+    "lang": "ja",
+    "url": "https://www.alphapolis.co.jp/novel/400811584/934087809"
+   },
+   {
+    "id": "estar",
+    "label": "エブリスタ",
+    "lang": "ja",
+    "url": "https://estar.jp/novels/26613494"
    }
   ]
  },

@@ -117,7 +117,9 @@ def ingest(date):
             plat = "narou"          # kasasagi is narou's own access log
         if plat == "narou_imp":
             continue
-        if not m and d["key"] != "w5.munpia_old":
+        if d["key"] in ("w1.wattpad", "w1.estar"):
+            m.pop("episodes", None)  # these counts include old drafts / unpublished slots, not published episodes
+        if not m and not d["key"].endswith(".munpia_old"):
             problems.append(f"{d['key']}: no metrics parsed")
         for k, v in m.items():
             mrows.append({"date": date, "work": w, "platform": plat, "metric": k, "value": v, "source": "auto"})

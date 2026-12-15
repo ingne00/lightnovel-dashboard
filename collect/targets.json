@@ -12,7 +12,6 @@
       {"key": "w3.novelpia", "url": "https://novelpia.com/novel/453955", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+", "click": "회차리스트"}
     ],
     [
-
       {"key": "w4.novelpia", "url": "https://novelpia.com/novel/455174", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+", "click": "회차리스트"},
       {"key": "w5.novelpia", "url": "https://novelpia.com/novel/455175", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+", "click": "회차리스트"},
       {"key": "w6.novelpia", "url": "https://novelpia.com/novel/459904", "max": 8000, "until": "EP\\.\\d+[\\s\\S]*EP\\.\\d+[\\s\\S]*EP\\.\\d+", "click": "회차리스트"}
@@ -30,6 +29,22 @@
     [
       {"key": "w5.alpha", "url": "https://www.alphapolis.co.jp/mypage/content/detail/526102486", "from": "24h", "max": 400},
       {"key": "w5.estar", "url": "https://estar.jp/novels/26633229", "from": "AI生成作品", "max": 900}
+    ],
+    [
+      {"key": "w1.munpia", "url": "https://library.munpia.com/S0sxEroRpy5pbD4oyk1M/novel/detail?novelId=632684", "from": "랭킹 1위가 꼴찌", "max": 6000},
+      {"key": "w1.joara", "url": "https://www.joara.com/book/1891854", "from": "전체 무료", "max": 600},
+      {"key": "w1.naver", "url": "https://novel.naver.com/challenge/list?novelId=1246724", "from": "첫회보기", "max": 3000}
+    ],
+    [
+      {"key": "w1.rr", "url": "https://www.royalroad.com/fiction/210918", "from": "TOTAL VIEWS", "max": 600},
+      {"key": "w1.wattpad", "url": "https://www.wattpad.com/story/416579335", "from": "Reads", "max": 300},
+      {"key": "w1.kakuyomu", "url": "https://kakuyomu.jp/works/11054822662665754972", "from": "小説を編集", "max": 200}
+    ],
+    [
+      {"key": "w1.narou", "url": "https://ncode.syosetu.com/novelview/infotop/ncode/n6673mt/", "from": "感想", "max": 3000},
+      {"key": "w1.kasasagi", "url": "https://kasasagi.hinaproject.com/access/top/ncode/n6673mt/", "max": 3000},
+      {"key": "w1.alpha", "url": "https://www.alphapolis.co.jp/mypage/content/detail/934087809", "from": "24h", "max": 400},
+      {"key": "w1.estar", "url": "https://estar.jp/novels/26613494", "from": "AI生成作品", "max": 900}
     ]
   ]
 }
