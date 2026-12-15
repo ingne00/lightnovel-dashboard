@@ -11,10 +11,15 @@ $src = [IO.File]::ReadAllText($JsFile, [Text.Encoding]::UTF8)
 $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($src))
 $code = "const WD = (typeof pwd === 'function') ? await pwd() : pwd; console.log('@@PWD ' + WD); let __ready = false; for (let i = 0; i < 60 && !__ready; i++) { await sleep(500); try { await fs.access(path.join(WD, '__go.txt')); __ready = true; } catch (e) {} } if (!__ready) { console.log('files not delivered'); throw new Error('files not delivered'); } let DATA = {}; try { DATA = JSON.parse((await fs.readFile(path.join(WD, '__data.json'), 'utf8')).replace(String.fromCharCode(65279), '')); } catch (e) {} const __src = Buffer.from('$b64', 'base64').toString('utf8'); await eval('(async () => {' + __src + '\n})()');"
 $tmp = [IO.Path]::GetTempFileName()
-$sessRoot = 'C:\Users\RR\.aside\u\0\sessions'
+$acctNum = '0'
+if ($env:ASIDE_ACCOUNT) { $acctNum = $env:ASIDE_ACCOUNT }
+$sessRoot = "C:\Users\RR\.aside\u\$acctNum\sessions"
+if (-not (Test-Path $sessRoot)) { New-Item -ItemType Directory -Force $sessRoot | Out-Null }
 $known = @(Get-ChildItem $sessRoot -Directory | ForEach-Object FullName)
 $start = (Get-Date).AddSeconds(-2)
-$p = Start-Process -FilePath $aside -ArgumentList @('repl', ('"' + $code + '"')) -RedirectStandardOutput $tmp -NoNewWindow -PassThru
+$replArgs = @('repl')
+if ($env:ASIDE_ACCOUNT) { $replArgs += @('--account', "u$acctNum") }
+$p = Start-Process -FilePath $aside -ArgumentList ($replArgs + @('"' + $code + '"')) -RedirectStandardOutput $tmp -NoNewWindow -PassThru
 $wd = $null
 for ($i = 0; $i -lt 60 -and -not $wd; $i++) { Start-Sleep -Milliseconds 500; $d = Get-ChildItem $sessRoot -Directory | Where-Object { $_.CreationTime -gt $start -and $known -notcontains $_.FullName } | Select-Object -First 1; if ($d) { $wd = $d.FullName } }
 if ($wd) {
