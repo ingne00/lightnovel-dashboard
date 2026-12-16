@@ -7,7 +7,7 @@
 
 ## 매일 흐름
 
-1. 작업 스케줄러 `NovelDashboard_Daily` (매일 08:30, PC가 꺼져 있었으면 켜진 뒤 실행)가 `collect/collect.ps1` 실행
+1. 작업 스케줄러 `NovelDashboard_Daily` (매일 09:00, PC가 꺼져 있었으면 켜진 뒤 실행)가 `collect/collect.ps1` 실행
 2. Aside로 플랫폼 페이지를 **읽기만** 해서 원문을 `data/raw/<날짜>.jsonl`에 저장 (다른 Aside 작업과 `Local\InstaQueuePost` 뮤텍스 공유)
 3. `collect/build.py`가 숫자를 뽑아 `data/metrics.csv`, `data/episodes.csv`에 쌓고 `data/data.js` 생성
 4. 커밋(원격이 있으면 푸시). 로그: `collect/collect_log.txt`
@@ -18,7 +18,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| `data/notes.json` | 작품별 요약, 집필 방향(우선순위·근거·상태), 할 일 |
+| `data/notes.json` | 작품별 요약(현재 수치는 직접 쓰지 말고 `{narou.views}`, `{munpia.ep1}`처럼 적으면 최신 수집값이 채워진다), 집필 방향(우선순위·근거·상태), 할 일 |
 | `data/feedback.json` | 독자 반응 기록: 댓글 원문 요지 또는 수치 신호 → 작가 해석 → 반영 계획 → 상태 |
 | `data/works.json` | 작품·플랫폼 목록 (새 작품/플랫폼 추가 시) |
 
