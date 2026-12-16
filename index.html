@@ -32,7 +32,7 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margi
 .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 18px; }
 .tabs button { text-align: left; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); padding: 9px 12px; border-radius: 10px; cursor: pointer; font: inherit; line-height: 1.35; }
 .tabs button .tt { font-weight: 600; font-size: 13px; display: block; }
-.tabs button .tm { color: var(--text-secondary); font-size: 11px; }
+.tabs button .tm { color: var(--text-secondary); font-size: 11px; display: block; }
 .tabs button[aria-selected="true"] { border: 2px solid var(--series-1); padding: 8px 11px; }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
 .two { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
@@ -112,6 +112,7 @@ a { color: var(--series-1); }
   <header>
     <h1>라이트노벨 대시보드</h1>
     <span class="sub" id="gen"></span>
+    <span class="sub" id="left"></span>
   </header>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <main id="main"></main>
@@ -368,10 +369,15 @@ function bindHover() {
 }
 
 document.getElementById('gen').textContent = '마지막 수집 ' + D.generated + ' · 매일 09:00 자동 갱신(PC가 꺼져 있었으면 켠 뒤)';
+// same basis as dashboard-hub/inner.py _lightnovel: unfinished checklist items + unfinished reaction records
+const openItems = w => ({ todo: ((D.notes[w] || {}).direction || []).filter(x => x.status !== '완료').length, react: D.feedback.filter(f => f.work === w && f.status !== '완료').length });
+const leftAll = D.works.map(w => openItems(w.id)).reduce((a, b) => ({ todo: a.todo + b.todo, react: a.react + b.react }));
+document.getElementById('left').innerHTML = `<b>남은 일 ${leftAll.todo + leftAll.react}건</b> = 작품 ${D.works.length}개 개선 점검표 ${leftAll.todo} + 반응 기록 ${leftAll.react} (완료 제외, "오늘의 판단"은 세지 않음)`;
 const tabs = document.getElementById('tabs');
 tabs.innerHTML = D.works.map(w => {
   const langs = [...new Set(w.platforms.map(p => LANG[p.lang]))].join('·');
-  return `<button role="tab" data-w="${w.id}"><span class="tt">${esc(w.title)}</span><span class="tm">${langs} · ${w.platforms.length}곳</span></button>`;
+  const n = openItems(w.id);
+  return `<button role="tab" data-w="${w.id}"><span class="tt">${esc(w.title)}</span><span class="tm">${langs} · ${w.platforms.length}곳</span><span class="tm">남은 일 ${n.todo + n.react}건 (점검표 ${n.todo} · 반응 ${n.react})</span></button>`;
 }).join('');
 function select(w) { tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.w === w)); render(w); history.replaceState(null, '', '#' + w); }
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.w); });
