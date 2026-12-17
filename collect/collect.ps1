@@ -10,7 +10,9 @@ function Write-Log($m) { Add-Content -Path $log -Value ("{0} {1}" -f (Get-Date -
 
 # Share the mutex the other Aside jobs use, so two jobs never drive the browser at once.
 $mutex = New-Object System.Threading.Mutex($false, 'Local\InstaQueuePost')
-if (-not $mutex.WaitOne([TimeSpan]::FromMinutes(30))) { Write-Log 'mutex timeout, skipped'; exit 1 }
+# 120 min: on 12/17 the 30-min limit skipped two runs while posting jobs held Aside. Abandoned = previous owner was killed, so we own it.
+try { $got = $mutex.WaitOne([TimeSpan]::FromMinutes(120)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
+if (-not $got) { Write-Log 'mutex timeout, skipped'; exit 1 }
 try {
   Write-Log 'start'
   $groups = (Get-Content (Join-Path $c 'targets.json') -Raw -Encoding UTF8 | ConvertFrom-Json).groups
