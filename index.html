@@ -54,7 +54,7 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margi
 .item .t { font-weight: 600; }
 .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 1px; }
 .pill.제안 { background: var(--info-soft); color: var(--info); } .pill.진행 { background: var(--warn-soft); color: var(--warn); }
-.pill.완료 { background: var(--good-soft); color: var(--good); } .pill.남음 { background: var(--bad-soft, #fde8e8); color: var(--bad, #b42318); }
+.pill.멈춤 { background: var(--grid); color: var(--text-secondary); } .pill.완료 { background: var(--good-soft); color: var(--good); } .pill.남음 { background: var(--bad-soft, #fde8e8); color: var(--bad, #b42318); }
 .done { margin-top: 6px; font-size: 12px; color: var(--text-secondary); } .done b { color: var(--text); } .pill.관찰, .pill.대기 { background: var(--surface-2); color: var(--text-secondary); border: 1px solid var(--border); }
 .item .why { color: var(--text-secondary); font-size: 12px; margin: 2px 0 6px; }
 .prog { display: flex; align-items: center; gap: 10px; font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -114,6 +114,7 @@ a { color: var(--series-1); }
     <span class="sub" id="gen"></span>
     <span class="sub" id="left"></span>
   </header>
+  <section class="card" id="top" style="display:none"></section>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <main id="main"></main>
   <div class="tip" id="tip"></div>
@@ -370,9 +371,18 @@ function bindHover() {
 
 document.getElementById('gen').textContent = '마지막 수집 ' + D.generated + ' · 매일 09:00 자동 갱신(PC가 꺼져 있었으면 켠 뒤)';
 // same basis as dashboard-hub/inner.py _lightnovel: unfinished checklist items + unfinished reaction records
-const openItems = w => ({ todo: ((D.notes[w] || {}).direction || []).filter(x => x.status !== '완료').length, react: D.feedback.filter(f => f.work === w && f.status !== '완료').length });
+const CLOSED = new Set(['완료', '멈춤']);
+const openItems = w => ({ todo: ((D.notes[w] || {}).direction || []).filter(x => !CLOSED.has(x.status)).length, react: D.feedback.filter(f => f.work === w && !CLOSED.has(f.status)).length });
 const leftAll = D.works.map(w => openItems(w.id)).reduce((a, b) => ({ todo: a.todo + b.todo, react: a.react + b.react }));
-document.getElementById('left').innerHTML = `<b>남은 일 ${leftAll.todo + leftAll.react}건</b> = 작품 ${D.works.length}개 개선 점검표 ${leftAll.todo} + 반응 기록 ${leftAll.react} (완료 제외, "오늘의 판단"은 세지 않음)`;
+document.getElementById('left').innerHTML = `<b>남은 일 ${leftAll.todo + leftAll.react}건</b> = 작품 ${D.works.length}개 개선 점검표 ${leftAll.todo} + 반응 기록 ${leftAll.react} (완료·멈춤 제외, "오늘의 판단"은 세지 않음)`;
+// Portfolio-level block (notes.json "_top"): this week's monetization actions + latest full review.
+const T = D.notes._top;
+if (T) {
+  const blk = b => `<h3>${esc(b.h)}</h3>` + (b.rows ? `<table>${b.rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(String(c))}</td>` : `<th>${esc(String(c))}</th>`).join('')}</tr>`).join('')}</table>` : '') + (b.items ? `<ul>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+  const top = document.getElementById('top');
+  top.innerHTML = `<h2>${esc(T.title)}</h2><p class="hint">갱신 ${esc(T.updated)}${T.link ? ` · 전문 ${esc(T.link)}` : ''}</p>` + T.blocks.map(blk).join('');
+  top.style.display = '';
+}
 const tabs = document.getElementById('tabs');
 tabs.innerHTML = D.works.map(w => {
   const langs = [...new Set(w.platforms.map(p => LANG[p.lang]))].join('·');
