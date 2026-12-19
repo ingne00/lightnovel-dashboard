@@ -210,7 +210,7 @@ function kpiValue(w, k) {
 }
 
 // done: what was actually fixed (date + evidence); review: inspection result for serious problems
-const extra = (d, w) => (d.done ? `<div class="done"><b>조치</b> ${esc(fill(w, d.done))}</div>` : '') + (d.review ? `<div class="done"><b>검수</b> ${esc(d.review)}</div>` : '');
+const extra = (d, w) => (d.done_when ? `<div class="done"><b>완료 기준</b> ${esc(d.done_when)}${d.next ? ` · <b>다음 확인</b> ${md(d.next)}` : ''}</div>` : '') + (d.done ?`<div class="done"><b>조치</b> ${esc(fill(w, d.done))}</div>` : '') + (d.review ? `<div class="done"><b>검수</b> ${esc(d.review)}</div>` : '');
 function checklist(w, note) {
   const items = (note.direction || []).slice().sort((a, b) => a.priority - b.priority);
   if (!items.length) return '<p class="empty">아직 개선 항목이 없습니다.</p>';
