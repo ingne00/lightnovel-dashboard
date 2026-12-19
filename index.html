@@ -374,7 +374,7 @@ document.getElementById('gen').textContent = '마지막 수집 ' + D.generated +
 const CLOSED = new Set(['완료', '멈춤']);
 const openItems = w => ({ todo: ((D.notes[w] || {}).direction || []).filter(x => !CLOSED.has(x.status)).length, react: D.feedback.filter(f => f.work === w && !CLOSED.has(f.status)).length });
 const leftAll = D.works.map(w => openItems(w.id)).reduce((a, b) => ({ todo: a.todo + b.todo, react: a.react + b.react }));
-document.getElementById('left').innerHTML = `<b>남은 일 ${leftAll.todo + leftAll.react}건</b> = 작품 ${D.works.length}개 개선 점검표 ${leftAll.todo} + 반응 기록 ${leftAll.react} (완료·멈춤 제외, "오늘의 판단"은 세지 않음)`;
+document.getElementById('left').innerHTML = `<b>남은 일 ${leftAll.todo + leftAll.react}건</b> = 작품 ${D.works.length}개 개선 점검표 ${leftAll.todo} + 반응 기록 ${leftAll.react} (완료·멈춤 제외, "오늘의 판단"은 세지 않음) · 멈춤 ${D.works.reduce((n, w) => n + ((D.notes[w.id] || {}).direction || []).filter(x => x.status === '멈춤').length, 0)}건`;
 // Portfolio-level block (notes.json "_top"): this week's monetization actions + latest full review.
 const T = D.notes._top;
 if (T) {
