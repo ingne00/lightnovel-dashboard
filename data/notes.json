@@ -1,7 +1,7 @@
 {
   "w5": {
     "updated": "2026-12-24",
-    "summary": "일본어판이 가장 살아 있다(나로우 누적 {narou.views} PV·최근 7일 {narou.pv_7d} PV·북마크 {narou.bookmarks}·평가 {narou.rating_pt}pt / 알파폴리스 누계 {alpha.pt_total}pt·주간 {alpha.pt_week}pt / 카쿠요무 팔로워 {kakuyomu.followers} / 에브리스타 스타 {estar.stars}·책장 {estar.shelf}). 영어판은 와트패드 조회 {wattpad.views}·투표 {wattpad.votes}, RR 조회 {rr.views}·별점 {rr.ratings}. 한국어판은 노벨피아 조회 {novelpia.views}, 조아라 {joara.views}, 문피아 {munpia.views}, 네이버 관심 {naver.interest}. 2부는 작가 지적으로 v4 재설계: 61~70화(12/15)·71~80화(12/16) 노벨피아 교체·공개, 81~90화는 비공개(작가 지시로 나중에 집필). 9개 플랫폼에 하루 1화 자동 게시 중(12/24 기준 한국어·와트패드 43화, RR 44화, 일본어 55화). 12/21·12/23은 PC가 꺼져 게시가 빠져, 사용자 승인으로 12/22·12/24에 1화씩 더 올려 메움. 일본어 번역 재고는 60화까지라 12/29에 바닥남: 61~70화 작가 검수가 끝나야 번역 시작.",
+    "summary": "일본어판이 가장 살아 있다(나로우 누적 {narou.views} PV·최근 7일 {narou.pv_7d} PV·북마크 {narou.bookmarks}·평가 {narou.rating_pt}pt / 알파폴리스 누계 {alpha.pt_total}pt·주간 {alpha.pt_week}pt / 카쿠요무 팔로워 {kakuyomu.followers} / 에브리스타 스타 {estar.stars}·책장 {estar.shelf}). 영어판은 와트패드 조회 {wattpad.views}·투표 {wattpad.votes}, RR 조회 {rr.views}·별점 {rr.ratings}. 한국어판은 노벨피아 조회 {novelpia.views}, 조아라 {joara.views}, 문피아 {munpia.views}, 네이버 관심 {naver.interest}. 2부는 작가 지적으로 v4 재설계: 61~70화(12/15)·71~80화(12/16) 노벨피아 교체·공개, 81~90화는 비공개(작가 지시로 나중에 집필). 9개 플랫폼에 하루 1화 자동 게시 중(12/24 기준 한국어·와트패드 43화, RR 44화, 일본어 55화). 12/21·12/23은 PC가 꺼져 게시가 빠져, 사용자 승인으로 12/22·12/24에 1화씩 더 올려 메움. 12/24 사용자 결정: 60화까지 올린 뒤 9곳 모두 잠시 휴재(일본 4곳 12/29, RR 1/9, 한국어·와트패드 1/10 무렵). 61화부터는 작가 검수·번역 뒤 재개.",
     "direction": [
       {
         "title": "[심각·1] 돈 받는 길 넓히기: 노벨피아 비독점 PLUS 신청(작품5·작품1) + 연재 5곳 후기에 KDP 1권 링크",
@@ -530,7 +530,7 @@
         "h": "사용자 승인 필요",
         "items": [
           "12/20 사용자 결정: 소개문·제목 교체 진행(완료), 노벨피아 PLUS는 작품1 15화 연재 뒤 한 번에(12/27 예상), 후기 KDP 링크는 안 함, 하루 2화는 1회 실행 뒤 하루 1화로 복귀.",
-          "남은 결정: 61~70화 작가 검수 완료 알림 → 일본어·영어 번역 시작(일본어 재고 12/29 소진)."
+          "12/24 사용자 결정: 60화 뒤 9곳 휴재(게시 스크립트에 60화 상한 적용). 재개는 61~70화 검수 완료 알림 뒤."
         ]
       }
     ]
