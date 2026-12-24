@@ -1276,7 +1276,7 @@ date,work,platform,metric,value,source
 2026-12-24,w1,narou,pv_yesterday,8,auto
 2026-12-24,w1,narou,pv_7d,53,auto
 2026-12-24,w1,alpha,pt_24h,214,auto
-2026-12-24,w1,alpha,rank_24h,5929,auto
+2026-12-24,w1,alpha,rank_24h,5811,auto
 2026-12-24,w1,alpha,pt_week,1463,auto
 2026-12-24,w1,alpha,pt_total,4536,auto
 2026-12-24,w1,estar,stars,0,auto
