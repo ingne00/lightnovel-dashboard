@@ -12,7 +12,7 @@
 3. `collect/build.py`가 숫자를 뽑아 `data/metrics.csv`, `data/episodes.csv`에 쌓고 `data/data.js` 생성
 4. 커밋(원격이 있으면 푸시). 로그: `collect/collect_log.txt`
 
-수동 실행: `powershell -ExecutionPolicy Bypass -File F:\lightnovel-dashboard\collect\collect.ps1`
+수동 실행: `powershell -ExecutionPolicy Bypass -File G:\works\lightnovel-dashboard\collect\collect.ps1`
 
 ## 작가가 갱신하는 파일
 
