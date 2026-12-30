@@ -129,7 +129,13 @@ def ingest(date):
             erows.append({"date": date, "work": w, "platform": plat, "ep": ep, "views": v})
     old = [r for r in read_csv(MET) if not (r["date"] == date and r["source"] == "auto")]
     write_csv(MET, old + mrows, ["date", "work", "platform", "metric", "value", "source"])
-    olde = [r for r in read_csv(EPS) if r["date"] != date]
+    # A rerun the same day replaces only the work/platform pairs it actually read: a page whose episode list
+    # did not load (12/30 evening: w1.novelpia text without the list) keeps that day's earlier rows.
+    got = {(r["work"], r["platform"]) for r in erows}
+    olde = [r for r in read_csv(EPS) if r["date"] != date or (r["work"], r["platform"]) not in got]
+    kept = sum(r["date"] == date for r in olde)
+    if kept:
+        problems.append(f"kept {kept} earlier episode rows of {date} (no list read this run)")
     write_csv(EPS, olde + erows, ["date", "work", "platform", "ep", "views"])
     print(f"{date}: {len(mrows)} metrics, {len(erows)} episode rows" + (f"; problems: {problems}" if problems else ""))
 
